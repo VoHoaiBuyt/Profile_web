@@ -4,8 +4,13 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { getSiteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Võ Hoài Buýt — AI Engineer',
   description:
     'Portfolio of Võ Hoài Buýt, an AI Engineer based in Nha Trang, Vietnam specializing in LLMs, RAG pipelines, Vector Databases, and Machine Learning systems.',
