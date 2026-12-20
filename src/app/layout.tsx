@@ -75,8 +75,16 @@ export default function RootLayout({
     <html lang="vi" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          src="https://chat-bot-dt-widget.onrender.com/widget/embed.js"
+          data-widget-key="wgt_7HQbb3IP6AoCHy9xCqyzgvYswm29LMVt"
+          defer
+        />
       </head>
-      <body className="font-sans antialiased bg-[#F8FAFC] text-slate-900 dark:bg-[#070B0E] dark:text-slate-100">
+      <body
+        suppressHydrationWarning
+        className="font-sans antialiased bg-[#F8FAFC] text-slate-900 dark:bg-[#070B0E] dark:text-slate-100"
+      >
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>

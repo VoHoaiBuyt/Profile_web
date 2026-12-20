@@ -263,7 +263,7 @@ export function ActivitiesAndFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200/90 bg-slate-50/60 py-10 dark:border-teal-500/15 dark:bg-[#070B0E]">
+      <footer className="border-t border-slate-200/90 bg-slate-50/60 pt-10 pb-24 sm:pb-20 dark:border-teal-500/15 dark:bg-[#070B0E]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F6A62] font-mono text-xs font-semibold tracking-wider text-white">
