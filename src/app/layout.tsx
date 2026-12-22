@@ -77,7 +77,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           src="https://chat-bot-dt-widget.onrender.com/widget/embed.js"
-          data-widget-key="wgt_o7M8kH5lNk42q076dbeVqTiyOamRUZo7"
+          data-widget-key="wgt_eBaF6vXkZ1bCHBKHud6qW05UX1eS0i_9"
           defer
         />
       </head>
