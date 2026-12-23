@@ -76,7 +76,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
-          src="https://chat-bot-dt-widget.onrender.com/widget/embed.js"
+          src="https://chat-bot-dt-1.onrender.com/widget/embed.js"
           defer
         />
       </head>
