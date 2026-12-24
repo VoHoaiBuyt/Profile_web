@@ -75,7 +75,7 @@ export default function RootLayout({
     <html lang="vi" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script src="https://your-api-domain.com/widget/embed.js" data-widget-key="wgt_It_uvYblQ-UcY0cILY2rvFKPNBYPbhqK" defer></script>
+        <script src="https://chat-bot-dt-1.onrender.com/widget/embed.js" data-widget-key="wgt_It_uvYblQ-UcY0cILY2rvFKPNBYPbhqK" defer></script>
       </head>
       <body
         suppressHydrationWarning
