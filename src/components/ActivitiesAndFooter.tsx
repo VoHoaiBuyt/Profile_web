@@ -12,6 +12,8 @@ import {
   Users,
 } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
+import { Reveal } from '@/components/motion/Reveal';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { useLanguage } from '@/context/LanguageContext';
 import { profileData } from '@/data/profile';
 
@@ -97,55 +99,68 @@ export function ActivitiesAndFooter() {
           />
 
           <div className="grid gap-6 md:grid-cols-2">
-            {activities.map((activity) => (
-              <article
+            {activities.map((activity, idx) => (
+              <Reveal
                 key={activity.title.en}
-                className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-300 hover:border-teal-600/40 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/40"
+                delay={idx * 100}
+                className="h-full"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0F6A62] dark:border-teal-400/25 dark:bg-teal-500/10 dark:text-[#2DD4BF]">
-                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                    {activity.role[locale]}
-                  </span>
-                  <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-teal-500/15 dark:bg-[#091014] dark:text-slate-300">
-                    {activity.year}
-                  </span>
-                </div>
+                <SpotlightCard
+                  as="article"
+                  className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-600/35 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+                >
+                  <div className="relative z-[3] flex flex-1 flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0F6A62] dark:border-teal-400/25 dark:bg-teal-500/10 dark:text-[#2DD4BF]">
+                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                        {activity.role[locale]}
+                      </span>
+                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-teal-500/15 dark:bg-[#091014] dark:text-slate-300">
+                        {activity.year}
+                      </span>
+                    </div>
 
-                <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-slate-100">
-                  {activity.title[locale]}
-                </h3>
+                    <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-slate-100">
+                      {activity.title[locale]}
+                    </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {activity.description[locale]}
-                </p>
-              </article>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {activity.description[locale]}
+                    </p>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
-                <Heart className="h-4 w-4" aria-hidden="true" />
-                <span>{ui.interestsTitle[locale]}</span>
-              </div>
+          <Reveal delay={160}>
+            <SpotlightCard
+              as="div"
+              className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm hover:border-teal-600/35 sm:p-6 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+            >
+              <div className="relative z-[3] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
+                  <Heart className="h-4 w-4" aria-hidden="true" />
+                  <span>{ui.interestsTitle[locale]}</span>
+                </div>
 
-              <div className="flex flex-wrap gap-2.5">
-                {interests.map((interest) => (
-                  <span
-                    key={interest.en}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 sm:text-[13px] dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200"
-                  >
-                    <Sparkles
-                      className="h-3.5 w-3.5 text-[#0F6A62] dark:text-[#2DD4BF]"
-                      aria-hidden="true"
-                    />
-                    {interest[locale]}
-                  </span>
-                ))}
+                <div className="flex flex-wrap gap-2.5">
+                  {interests.map((interest) => (
+                    <span
+                      key={interest.en}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 sm:text-[13px] dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200"
+                    >
+                      <Sparkles
+                        className="h-3.5 w-3.5 text-[#0F6A62] dark:text-[#2DD4BF]"
+                        aria-hidden="true"
+                      />
+                      {interest[locale]}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          </div>
+            </SpotlightCard>
+          </Reveal>
         </div>
       </section>
 
@@ -158,108 +173,113 @@ export function ActivitiesAndFooter() {
             subtitle={ui.contactSubtitle[locale]}
           />
 
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Email</span>
+          <Reveal delay={60}>
+            <SpotlightCard
+              as="div"
+              className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-600/35 sm:p-8 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+            >
+              <div className="relative z-[3] grid gap-6 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Email</span>
+                  </div>
+
+                  <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="break-all font-mono text-lg font-semibold tracking-tight text-slate-900 transition-colors hover:text-[#0F6A62] sm:text-2xl dark:text-slate-100 dark:hover:text-[#2DD4BF]"
+                    >
+                      {contact.email}
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label={copied ? ui.emailCopied[locale] : ui.copyEmail[locale]}
+                      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
+                        copied
+                          ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600/40 hover:text-[#0F6A62] dark:border-teal-500/25 dark:bg-[#091014] dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-[#2DD4BF]'
+                      }`}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{ui.emailCopied[locale]}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{ui.copyEmail[locale]}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                    <MapPin
+                      className="h-4 w-4 shrink-0 text-[#0F6A62] dark:text-[#14B8A6]"
+                      aria-hidden="true"
+                    />
+                    <span>{location[locale]}</span>
+                  </div>
                 </div>
 
-                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
                   <a
-                    href={`mailto:${contact.email}`}
-                    className="break-all font-mono text-lg font-semibold tracking-tight text-slate-900 transition-colors hover:text-[#0F6A62] sm:text-2xl dark:text-slate-100 dark:hover:text-[#2DD4BF]"
+                    href={contact.githubUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
                   >
-                    {contact.email}
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
+                        <GitHubIcon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          GitHub
+                        </p>
+                        <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
+                          {contact.githubLabel}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
+                      aria-hidden="true"
+                    />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label={copied ? ui.emailCopied[locale] : ui.copyEmail[locale]}
-                    className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
-                      copied
-                        ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600/40 hover:text-[#0F6A62] dark:border-teal-500/25 dark:bg-[#091014] dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-[#2DD4BF]'
-                    }`}
+                  <a
+                    href={contact.facebookUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{ui.emailCopied[locale]}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{ui.copyEmail[locale]}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-[#0F6A62] dark:text-[#14B8A6]"
-                    aria-hidden="true"
-                  />
-                  <span>{location[locale]}</span>
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
+                        <FacebookIcon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          Facebook
+                        </p>
+                        <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
+                          {contact.facebookLabel}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
+                      aria-hidden="true"
+                    />
+                  </a>
                 </div>
               </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-                <a
-                  href={contact.githubUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
-                      <GitHubIcon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        GitHub
-                      </p>
-                      <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                        {contact.githubLabel}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
-                    aria-hidden="true"
-                  />
-                </a>
-
-                <a
-                  href={contact.facebookUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
-                      <FacebookIcon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Facebook
-                      </p>
-                      <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                        {contact.facebookLabel}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
+            </SpotlightCard>
+          </Reveal>
         </div>
       </section>
 

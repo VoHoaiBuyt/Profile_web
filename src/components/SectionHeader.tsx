@@ -1,3 +1,7 @@
+'use client';
+
+import { Reveal } from '@/components/motion/Reveal';
+
 export interface SectionHeaderProps {
   id?: string;
   index: string;
@@ -14,7 +18,7 @@ export function SectionHeader({
   subtitle,
 }: SectionHeaderProps) {
   return (
-    <header id={id} className="scroll-mt-24 mb-10 sm:mb-12">
+    <Reveal as="header" id={id} y={14} className="scroll-mt-24 mb-10 sm:mb-12">
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs font-semibold tracking-wider text-[#0F6A62] dark:text-teal-400">
           {index}
@@ -42,6 +46,6 @@ export function SectionHeader({
         aria-hidden="true"
         className="mt-6 h-px w-full bg-gradient-to-r from-teal-600/35 via-slate-200 to-transparent dark:from-teal-400/35 dark:via-teal-500/15 dark:to-transparent"
       />
-    </header>
+    </Reveal>
   );
 }

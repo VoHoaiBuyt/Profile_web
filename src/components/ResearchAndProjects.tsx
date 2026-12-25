@@ -1,6 +1,8 @@
 'use client';
 
 import { Calendar, FlaskConical, Layers, Sparkles, UserCheck } from 'lucide-react';
+import { Reveal } from '@/components/motion/Reveal';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { SectionHeader } from './SectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { profileData } from '@/data/profile';
@@ -21,17 +23,18 @@ export function ResearchAndProjects() {
           />
 
           <div className="space-y-6">
-            {research.map((item) => {
+            {research.map((item, itemIdx) => {
               const metricText = item.badge?.[locale] ?? 'F1-score 0.84';
               const metricParts = metricText.split(' ');
               const hasSplitMetric = metricParts.length === 2;
 
               return (
-                <article
-                  key={item.id}
-                  className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:border-teal-600/40 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/40"
-                >
-                  <div className="grid lg:grid-cols-12">
+                <Reveal key={item.id} delay={itemIdx * 90}>
+                  <SpotlightCard
+                    as="article"
+                    className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:border-teal-600/35 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+                  >
+                    <div className="relative z-[3] grid lg:grid-cols-12">
                     <div className="flex flex-col p-6 sm:p-8 lg:col-span-8">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0F6A62] dark:border-teal-400/25 dark:bg-teal-500/10 dark:text-[#2DD4BF]">
@@ -69,7 +72,7 @@ export function ResearchAndProjects() {
                           {item.tech.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200"
+                              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 transition-colors duration-200 hover:border-teal-600/40 hover:text-[#0F6A62] dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200 dark:hover:border-teal-400/45 dark:hover:text-[#2DD4BF]"
                             >
                               {tech}
                             </span>
@@ -104,7 +107,7 @@ export function ResearchAndProjects() {
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-teal-700/15 bg-white/90 p-4 dark:border-teal-400/20 dark:bg-[#0D1418]">
+                      <div className="rounded-xl border border-teal-700/15 bg-white/90 p-4 transition-colors duration-200 hover:border-teal-600/40 dark:border-teal-400/20 dark:bg-[#0D1418] dark:hover:border-teal-400/45">
                         <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#0F6A62] dark:text-[#2DD4BF]">
                           <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>SHAP Explainability</span>
@@ -114,8 +117,9 @@ export function ResearchAndProjects() {
                         </p>
                       </div>
                     </aside>
-                  </div>
-                </article>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
               );
             })}
           </div>
@@ -132,11 +136,13 @@ export function ResearchAndProjects() {
           />
 
           <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.id}
-                className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-300 hover:border-teal-600/40 sm:p-7 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/40"
-              >
+            {projects.map((project, projectIdx) => (
+              <Reveal key={project.id} delay={projectIdx * 100} className="h-full">
+                <SpotlightCard
+                  as="article"
+                  className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-600/35 sm:p-7 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+                >
+                  <div className="relative z-[3] flex flex-1 flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   {project.badge && (
                     <span className="inline-flex items-center rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1 font-mono text-xs font-medium text-[#0F6A62] dark:border-teal-400/25 dark:bg-teal-500/10 dark:text-[#2DD4BF]">
@@ -175,7 +181,7 @@ export function ResearchAndProjects() {
                       {project.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200"
+                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700 transition-colors duration-200 hover:border-teal-600/40 hover:text-[#0F6A62] dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200 dark:hover:border-teal-400/45 dark:hover:text-[#2DD4BF]"
                         >
                           {tech}
                         </span>
@@ -183,7 +189,9 @@ export function ResearchAndProjects() {
                     </div>
                   </div>
                 </div>
-              </article>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </div>
