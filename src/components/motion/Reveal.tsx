@@ -9,11 +9,18 @@ import {
   type ReactNode,
 } from 'react';
 
+export type RevealVariant =
+  | 'fade-up'
+  | 'scale-in'
+  | 'slide-left'
+  | 'slide-right';
+
 export interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  variant?: RevealVariant;
   as?: 'div' | 'section' | 'article' | 'header' | 'aside';
   id?: string;
 }
@@ -27,7 +34,8 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 16,
+  y = 18,
+  variant = 'fade-up',
   as: Tag = 'div',
   id,
 }: RevealProps) {
@@ -67,7 +75,7 @@ export function Reveal({
       {
         threshold: 0.05,
         rootMargin: '0px 0px -24px 0px',
-      },
+      }
     );
 
     observer.observe(node);
@@ -86,6 +94,7 @@ export function Reveal({
     <Tag
       ref={setRef}
       id={id}
+      data-variant={variant}
       data-visible={visible ? 'true' : 'false'}
       className={className ? `reveal-item ${className}` : 'reveal-item'}
       style={style}

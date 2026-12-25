@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -11,9 +12,10 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { SectionHeader } from './SectionHeader';
+import { MagneticButton } from '@/components/motion/MagneticButton';
 import { Reveal } from '@/components/motion/Reveal';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { SectionHeader } from './SectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { profileData } from '@/data/profile';
 
@@ -99,47 +101,63 @@ export function ActivitiesAndFooter() {
           />
 
           <div className="grid gap-6 md:grid-cols-2">
-            {activities.map((activity, idx) => (
-              <Reveal
-                key={activity.title.en}
-                delay={idx * 100}
-                className="h-full"
-              >
-                <SpotlightCard
-                  as="article"
-                  className="flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-600/35 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+            {activities.map((activity, idx) => {
+              const isCyan = idx % 2 === 0;
+              return (
+                <Reveal
+                  key={activity.title.en}
+                  delay={idx * 100}
+                  variant={isCyan ? 'slide-left' : 'slide-right'}
+                  className="h-full"
                 >
-                  <div className="relative z-[3] flex flex-1 flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/20 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0F6A62] dark:border-teal-400/25 dark:bg-teal-500/10 dark:text-[#2DD4BF]">
-                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                        {activity.role[locale]}
-                      </span>
-                      <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-teal-500/15 dark:bg-[#091014] dark:text-slate-300">
-                        {activity.year}
-                      </span>
+                  <SpotlightCard
+                    as="article"
+                    accent={isCyan ? 'cyan' : 'violet'}
+                    className={`flex h-full flex-col rounded-2xl border border-slate-900/10 bg-[var(--bg-surface)] p-6 dark:bg-[#0B1020]/90 ${
+                      isCyan
+                        ? 'hover:border-cyan-600/40 dark:border-cyan-400/20 dark:hover:border-cyan-400/45'
+                        : 'hover:border-violet-500/40 dark:border-violet-400/20 dark:hover:border-violet-400/45'
+                    }`}
+                  >
+                    <div className="relative z-[3] flex flex-1 flex-col">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                            isCyan
+                              ? 'border-cyan-700/20 bg-cyan-600/[0.08] text-cyan-800 dark:border-cyan-400/30 dark:bg-cyan-500/15 dark:text-cyan-200'
+                              : 'border-violet-600/20 bg-violet-600/[0.08] text-violet-700 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200'
+                          }`}
+                        >
+                          <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                          {activity.role[locale]}
+                        </span>
+                        <span className="rounded-full border border-slate-900/10 bg-[var(--bg-surface-inset)] px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
+                          {activity.year}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-slate-900 dark:text-slate-50">
+                        {activity.title[locale]}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {activity.description[locale]}
+                      </p>
                     </div>
-
-                    <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-slate-100">
-                      {activity.title[locale]}
-                    </h3>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {activity.description[locale]}
-                    </p>
-                  </div>
-                </SpotlightCard>
-              </Reveal>
-            ))}
+                  </SpotlightCard>
+                </Reveal>
+              );
+            })}
           </div>
 
-          <Reveal delay={160}>
+          <Reveal delay={160} variant="scale-in">
             <SpotlightCard
               as="div"
-              className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm hover:border-teal-600/35 sm:p-6 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+              accent="violet"
+              className="mt-6 rounded-2xl border border-slate-900/10 bg-gradient-to-r from-violet-600/[0.04] via-[var(--bg-surface)] to-cyan-600/[0.04] p-5 hover:border-violet-500/35 sm:p-6 dark:border-violet-400/20 dark:from-violet-500/[0.08] dark:via-[#0B1020]/90 dark:to-cyan-500/[0.08] dark:hover:border-violet-400/40"
             >
               <div className="relative z-[3] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
                   <Heart className="h-4 w-4" aria-hidden="true" />
                   <span>{ui.interestsTitle[locale]}</span>
                 </div>
@@ -148,10 +166,10 @@ export function ActivitiesAndFooter() {
                   {interests.map((interest) => (
                     <span
                       key={interest.en}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 sm:text-[13px] dark:border-teal-500/20 dark:bg-[#091014] dark:text-slate-200"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-200 hover:border-violet-500/40 hover:text-violet-700 sm:text-[13px] dark:border-white/10 dark:bg-[#0B1020]/90 dark:text-slate-200 dark:hover:border-cyan-400/45 dark:hover:text-cyan-200"
                     >
                       <Sparkles
-                        className="h-3.5 w-3.5 text-[#0F6A62] dark:text-[#2DD4BF]"
+                        className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400"
                         aria-hidden="true"
                       />
                       {interest[locale]}
@@ -173,14 +191,33 @@ export function ActivitiesAndFooter() {
             subtitle={ui.contactSubtitle[locale]}
           />
 
-          <Reveal delay={60}>
+          <Reveal delay={60} variant="scale-in">
             <SpotlightCard
               as="div"
-              className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-600/35 sm:p-8 dark:border-teal-500/15 dark:bg-[#0D1418]/90 dark:shadow-none dark:hover:border-teal-400/35"
+              accent="violet"
+              className="overflow-hidden rounded-3xl border border-slate-900/10 bg-[var(--bg-surface)] p-6 hover:border-violet-500/45 sm:p-8 lg:p-10 dark:border-violet-400/25 dark:bg-[#0B1020]/90 dark:hover:border-violet-400/50"
             >
-              <div className="relative z-[3] grid gap-6 lg:grid-cols-12 lg:items-center">
+              {/* Subtle internal aurora corners */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full blur-3xl"
+                style={{
+                  background:
+                    'radial-gradient(circle, var(--accent-glow-1), transparent 70%)',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full blur-3xl"
+                style={{
+                  background:
+                    'radial-gradient(circle, var(--accent-glow-2), transparent 70%)',
+                }}
+              />
+
+              <div className="relative z-[3] grid gap-8 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0F6A62] dark:text-[#2DD4BF]">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     <span>Email</span>
                   </div>
@@ -188,38 +225,49 @@ export function ActivitiesAndFooter() {
                   <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a
                       href={`mailto:${contact.email}`}
-                      className="break-all font-mono text-lg font-semibold tracking-tight text-slate-900 transition-colors hover:text-[#0F6A62] sm:text-2xl dark:text-slate-100 dark:hover:text-[#2DD4BF]"
+                      className="break-all font-mono text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-violet-700 sm:text-2xl dark:text-slate-50 dark:hover:text-cyan-300"
                     >
                       {contact.email}
                     </a>
 
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label={copied ? ui.emailCopied[locale] : ui.copyEmail[locale]}
-                      className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
-                        copied
-                          ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600/40 hover:text-[#0F6A62] dark:border-teal-500/25 dark:bg-[#091014] dark:text-slate-200 dark:hover:border-teal-400/50 dark:hover:text-[#2DD4BF]'
-                      }`}
+                    <MagneticButton strength={0.18} maxOffset={5}>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-label={
+                          copied ? ui.emailCopied[locale] : ui.copyEmail[locale]
+                        }
+                        className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+                          copied
+                            ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-700 dark:border-emerald-400/45 dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'border-slate-900/12 bg-[var(--bg-surface-inset)] text-slate-800 hover:border-violet-500/45 hover:text-violet-700 dark:border-white/15 dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300'
+                        }`}
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{ui.emailCopied[locale]}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{ui.copyEmail[locale]}</span>
+                          </>
+                        )}
+                      </button>
+                    </MagneticButton>
+                    <span
+                      role="status"
+                      aria-live="polite"
+                      className="sr-only"
                     >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{ui.emailCopied[locale]}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{ui.copyEmail[locale]}</span>
-                        </>
-                      )}
-                    </button>
+                      {copied ? ui.emailCopied[locale] : ''}
+                    </span>
                   </div>
 
-                  <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                  <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                     <MapPin
-                      className="h-4 w-4 shrink-0 text-[#0F6A62] dark:text-[#14B8A6]"
+                      className="h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-400"
                       aria-hidden="true"
                     />
                     <span>{location[locale]}</span>
@@ -231,23 +279,23 @@ export function ActivitiesAndFooter() {
                     href={contact.githubUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
+                    className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-[var(--bg-surface-inset)]/85 px-4 py-3.5 transition-all duration-200 hover:border-violet-500/45 hover:bg-violet-600/[0.06] dark:border-white/10 dark:hover:border-violet-400/45 dark:hover:bg-violet-500/10"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-900 transition-colors group-hover:border-violet-500/30 group-hover:text-violet-700 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-100 dark:group-hover:border-violet-400/35 dark:group-hover:text-violet-300">
                         <GitHubIcon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           GitHub
                         </p>
-                        <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
+                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                           {contact.githubLabel}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
+                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-700 dark:group-hover:text-violet-300"
                       aria-hidden="true"
                     />
                   </a>
@@ -256,23 +304,23 @@ export function ActivitiesAndFooter() {
                     href={contact.facebookUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3.5 transition-all duration-200 hover:border-teal-600/40 hover:bg-teal-50/50 dark:border-teal-500/15 dark:bg-[#091014] dark:hover:border-teal-400/40 dark:hover:bg-teal-500/10"
+                    className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-[var(--bg-surface-inset)]/85 px-4 py-3.5 transition-all duration-200 hover:border-cyan-600/45 hover:bg-cyan-600/[0.06] dark:border-white/10 dark:hover:border-cyan-400/45 dark:hover:bg-cyan-500/10"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 dark:border-teal-500/20 dark:bg-[#0D1418] dark:text-slate-100">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-900 transition-colors group-hover:border-cyan-600/30 group-hover:text-cyan-800 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-100 dark:group-hover:border-cyan-400/35 dark:group-hover:text-cyan-300">
                         <FacebookIcon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           Facebook
                         </p>
-                        <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
+                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                           {contact.facebookLabel}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F6A62] dark:group-hover:text-[#2DD4BF]"
+                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-800 dark:group-hover:text-cyan-300"
                       aria-hidden="true"
                     />
                   </a>
@@ -283,26 +331,39 @@ export function ActivitiesAndFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200/90 bg-slate-50/60 pt-10 pb-24 sm:pb-20 dark:border-teal-500/15 dark:bg-[#070B0E]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-inset)]/60 pt-10 pb-24 sm:pb-20 dark:bg-[#05070E]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F6A62] font-mono text-xs font-semibold tracking-wider text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 font-mono text-xs font-extrabold tracking-wider text-white shadow-sm shadow-violet-600/20">
               {monogram}
             </span>
             <div className="text-sm">
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span className="font-bold text-slate-900 dark:text-slate-100">
                 {name}
               </span>
               <span className="mx-2 text-slate-400 dark:text-slate-600">—</span>
-              <span className="font-mono text-xs text-[#0F6A62] dark:text-[#2DD4BF]">
+              <span className="font-mono text-xs font-semibold text-violet-700 dark:text-cyan-300">
                 {role[locale]}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-1 text-xs text-slate-500 sm:items-end dark:text-slate-400">
-            <p className="font-mono">© 2026 {name}</p>
-            <p>{ui.footerNote[locale]}</p>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <div className="flex flex-col gap-0.5 text-xs text-slate-500 sm:items-end dark:text-slate-400">
+              <p className="font-mono">© 2026 {name}</p>
+              <p>{ui.footerNote[locale]}</p>
+            </div>
+
+            <a
+              href="#about"
+              className="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-900/10 bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-violet-500/45 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/10 dark:text-slate-200 dark:hover:border-cyan-400/45 dark:hover:text-cyan-300"
+            >
+              <ArrowUp
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+              <span>{ui.backToTop?.[locale] ?? 'Back to top'}</span>
+            </a>
           </div>
         </div>
       </footer>

@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#070B0E' },
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#05070E' },
+    { media: '(prefers-color-scheme: light)', color: '#F7F8FC' },
   ],
 };
 
@@ -79,7 +79,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans antialiased bg-[#F8FAFC] text-slate-900 dark:bg-[#070B0E] dark:text-slate-100"
+        className="font-sans antialiased bg-[var(--bg-canvas)] text-[var(--text-primary)]"
       >
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>

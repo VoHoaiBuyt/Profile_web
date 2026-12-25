@@ -485,5 +485,29 @@ export const profileData: ProfileData = {
       vi: 'Chuyển đổi ngôn ngữ VI / EN',
       en: 'Switch language VI / EN',
     },
+    pipelineLabel: {
+      vi: 'Kiến trúc RAG cục bộ',
+      en: 'Local RAG Architecture',
+    },
+    pipelineHint: {
+      vi: 'Chọn từng bước để xem stack',
+      en: 'Select a stage to inspect stack',
+    },
+    backToTop: {
+      vi: 'Lên đầu trang',
+      en: 'Back to top',
+    },
+    researchFocus: {
+      vi: 'Phân tích mô hình',
+      en: 'Model Benchmark',
+    },
+    courseworkCount: {
+      vi: '4 môn trọng tâm',
+      en: '4 core courses',
+    },
+    skillsCount: {
+      vi: 'nhóm năng lực',
+      en: 'core domains',
+    },
   },
 };

@@ -6,7 +6,7 @@ import { ActivitiesAndFooter } from '@/components/ActivitiesAndFooter';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 transition-colors duration-300 dark:bg-[#070B0E] dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       <Navbar />
       <main>
         <Hero />

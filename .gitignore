@@ -31,3 +31,7 @@ Thumbs.db
 
 # Local CV / PDF files
 *.pdf
+
+# Local agent skills
+.agent/
+
