@@ -6,9 +6,9 @@ import { ActivitiesAndFooter } from '@/components/ActivitiesAndFooter';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
         <ResearchAndProjects />
         <SkillsAndEducation />

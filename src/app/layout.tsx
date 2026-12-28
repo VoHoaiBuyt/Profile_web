@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: 'Võ Hoài Buýt — AI Engineer',
+  title: 'Võ Hoài Buýt | AI Engineer',
   description:
     'Portfolio of Võ Hoài Buýt, an AI Engineer based in Nha Trang, Vietnam specializing in LLMs, RAG pipelines, Vector Databases, and Machine Learning systems.',
   keywords: [
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     shortcut: '/favicon.svg',
   },
   openGraph: {
-    title: 'Võ Hoài Buýt — AI Engineer',
+    title: 'Võ Hoài Buýt | AI Engineer',
     description:
-      'AI Engineer specializing in LLMs, RAG, Vector Databases, and Machine Learning — Nha Trang, Vietnam.',
+      'AI Engineer specializing in LLMs, RAG, Vector Databases, and Machine Learning, based in Nha Trang, Vietnam.',
     type: 'website',
     locale: 'vi_VN',
     alternateLocale: ['en_US'],
@@ -45,18 +45,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#05070E' },
-    { media: '(prefers-color-scheme: light)', color: '#F7F8FC' },
+    { media: '(prefers-color-scheme: light)', color: '#F7F5F0' },
+    { media: '(prefers-color-scheme: dark)', color: '#121210' },
   ],
 };
 
 const themeInitScript = `
 (function() {
   try {
-    if (localStorage.getItem('profile-theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
+    if (localStorage.getItem('profile-theme') === 'dark') {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
     var loc = localStorage.getItem('profile-locale');
     if (loc === 'en' || loc === 'vi') {
@@ -72,14 +72,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="vi" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script src="https://chat-bot-dt-1.onrender.com/widget/embed.js" data-widget-key="wgt_It_uvYblQ-UcY0cILY2rvFKPNBYPbhqK" defer></script>
+        <script
+          src="https://chat-bot-dt-1.onrender.com/widget/embed.js"
+          data-widget-key="wgt_It_uvYblQ-UcY0cILY2rvFKPNBYPbhqK"
+          defer
+        ></script>
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans antialiased bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+        className="font-sans antialiased bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
       >
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>

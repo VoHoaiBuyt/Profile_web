@@ -1,55 +1,53 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  ArrowUp,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Heart,
-  Mail,
-  MapPin,
-  Sparkles,
-  Users,
-} from 'lucide-react';
-import { MagneticButton } from '@/components/motion/MagneticButton';
-import { Reveal } from '@/components/motion/Reveal';
-import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { SectionHeader } from './SectionHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { profileData } from '@/data/profile';
 
-function GitHubIcon({ className }: { className?: string }) {
+type CopyStatus = 'idle' | 'copied' | 'error';
+
+function CopyIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
+      className={className}
     >
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.749 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
     </svg>
   );
 }
 
-function FacebookIcon({ className }: { className?: string }) {
+function CheckIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
+      className={className}
     >
-      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.6 1.6-1.6h1.6V4.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2Z" />
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
 }
 
 export function ActivitiesAndFooter() {
   const { locale } = useLanguage();
-  const { ui, activities, interests, contact, location, monogram, name, role } =
+  const { ui, activities, interests, contact, location, name, role } =
     profileData;
-  const [copied, setCopied] = useState(false);
+
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -61,10 +59,17 @@ export function ActivitiesAndFooter() {
   }, []);
 
   const handleCopyEmail = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(contact.email);
-      setCopied(true);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contact.email);
+        ok = true;
+      }
     } catch {
+      ok = false;
+    }
+
+    if (!ok) {
       const textarea = document.createElement('textarea');
       textarea.value = contact.email;
       textarea.setAttribute('readonly', '');
@@ -73,117 +78,96 @@ export function ActivitiesAndFooter() {
       document.body.appendChild(textarea);
       textarea.select();
       try {
-        document.execCommand('copy');
-        setCopied(true);
+        ok = document.execCommand('copy');
       } catch {
-        setCopied(false);
+        ok = false;
       } finally {
         document.body.removeChild(textarea);
       }
     }
 
+    setCopyStatus(ok ? 'copied' : 'error');
+
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
     timeoutRef.current = setTimeout(() => {
-      setCopied(false);
-    }, 2200);
+      setCopyStatus('idle');
+    }, ok ? 2400 : 4000);
   };
+
+  const liveAnnouncement =
+    copyStatus === 'copied'
+      ? ui.emailCopied[locale]
+      : copyStatus === 'error'
+        ? ui.copyError[locale]
+        : '';
 
   return (
     <>
-      <section id="activities" className="scroll-mt-20 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      {/* 05: Chronological Notes + Margin Column */}
+      <section id="activities" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
             eyebrow={ui.activitiesEyebrow[locale]}
             title={ui.activitiesTitle[locale]}
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {activities.map((activity, idx) => {
-              const isCyan = idx % 2 === 0;
-              return (
-                <Reveal
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <ol className="divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)] lg:col-span-8">
+              {activities.map((activity) => (
+                <li
                   key={activity.title.en}
-                  delay={idx * 100}
-                  variant={isCyan ? 'slide-left' : 'slide-right'}
-                  className="h-full"
+                  className="grid gap-2 py-5 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6 sm:py-6 first:pt-0"
                 >
-                  <SpotlightCard
-                    as="article"
-                    accent={isCyan ? 'cyan' : 'violet'}
-                    className={`flex h-full flex-col rounded-2xl border border-slate-900/10 bg-[var(--bg-surface)] p-6 dark:bg-[#0B1020]/90 ${
-                      isCyan
-                        ? 'hover:border-cyan-600/40 dark:border-cyan-400/20 dark:hover:border-cyan-400/45'
-                        : 'hover:border-violet-500/40 dark:border-violet-400/20 dark:hover:border-violet-400/45'
-                    }`}
-                  >
-                    <div className="relative z-[3] flex flex-1 flex-col">
-                      <div className="flex flex-wrap items-center justify-between gap-2.5">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-                            isCyan
-                              ? 'border-cyan-700/20 bg-cyan-600/[0.08] text-cyan-800 dark:border-cyan-400/30 dark:bg-cyan-500/15 dark:text-cyan-200'
-                              : 'border-violet-600/20 bg-violet-600/[0.08] text-violet-700 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200'
-                          }`}
-                        >
-                          <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                          {activity.role[locale]}
-                        </span>
-                        <span className="rounded-full border border-slate-900/10 bg-[var(--bg-surface-inset)] px-2.5 py-0.5 font-mono text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
-                          {activity.year}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-slate-900 dark:text-slate-50">
-                        {activity.title[locale]}
-                      </h3>
-
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                        {activity.description[locale]}
-                      </p>
-                    </div>
-                  </SpotlightCard>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <Reveal delay={160} variant="scale-in">
-            <SpotlightCard
-              as="div"
-              accent="violet"
-              className="mt-6 rounded-2xl border border-slate-900/10 bg-gradient-to-r from-violet-600/[0.04] via-[var(--bg-surface)] to-cyan-600/[0.04] p-5 hover:border-violet-500/35 sm:p-6 dark:border-violet-400/20 dark:from-violet-500/[0.08] dark:via-[#0B1020]/90 dark:to-cyan-500/[0.08] dark:hover:border-violet-400/40"
-            >
-              <div className="relative z-[3] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
-                  <Heart className="h-4 w-4" aria-hidden="true" />
-                  <span>{ui.interestsTitle[locale]}</span>
-                </div>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {interests.map((interest) => (
-                    <span
-                      key={interest.en}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-200 hover:border-violet-500/40 hover:text-violet-700 sm:text-[13px] dark:border-white/10 dark:bg-[#0B1020]/90 dark:text-slate-200 dark:hover:border-cyan-400/45 dark:hover:text-cyan-200"
-                    >
-                      <Sparkles
-                        className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400"
-                        aria-hidden="true"
-                      />
-                      {interest[locale]}
+                  <div className="flex items-baseline gap-3 sm:flex-col sm:gap-1">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
+                      {activity.year}
                     </span>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-          </Reveal>
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      {activity.role[locale]}
+                    </span>
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="text-base font-bold leading-snug text-[var(--ink-primary)] sm:text-lg">
+                      {activity.title[locale]}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+                      {activity.description[locale]}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <aside className="border-t border-[var(--border-hairline)] pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+              <h3 className="text-sm font-bold text-[var(--ink-primary)]">
+                {ui.interestsTitle[locale]}
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {interests.map((interest) => (
+                  <li
+                    key={interest.en}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[10px] h-[5px] w-[5px] shrink-0 rounded-[1px] bg-[var(--accent)]"
+                    />
+                    <span>{interest[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      {/* 06: Direct Action Block */}
+      <section id="contact" className="scroll-mt-20 py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="06"
             eyebrow={ui.contactEyebrow[locale]}
@@ -191,180 +175,137 @@ export function ActivitiesAndFooter() {
             subtitle={ui.contactSubtitle[locale]}
           />
 
-          <Reveal delay={60} variant="scale-in">
-            <SpotlightCard
-              as="div"
-              accent="violet"
-              className="overflow-hidden rounded-3xl border border-slate-900/10 bg-[var(--bg-surface)] p-6 hover:border-violet-500/45 sm:p-8 lg:p-10 dark:border-violet-400/25 dark:bg-[#0B1020]/90 dark:hover:border-violet-400/50"
-            >
-              {/* Subtle internal aurora corners */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full blur-3xl"
-                style={{
-                  background:
-                    'radial-gradient(circle, var(--accent-glow-1), transparent 70%)',
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full blur-3xl"
-                style={{
-                  background:
-                    'radial-gradient(circle, var(--accent-glow-2), transparent 70%)',
-                }}
-              />
+          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <div className="min-w-0 lg:col-span-7">
+                <p className="text-xs font-medium text-[var(--ink-muted)]">
+                  Email
+                </p>
 
-              <div className="relative z-[3] grid gap-8 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-7">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Email</span>
-                  </div>
-
-                  <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="break-all font-mono text-lg font-bold tracking-tight text-slate-900 transition-colors hover:text-violet-700 sm:text-2xl dark:text-slate-50 dark:hover:text-cyan-300"
-                    >
-                      {contact.email}
-                    </a>
-
-                    <MagneticButton strength={0.18} maxOffset={5}>
-                      <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        aria-label={
-                          copied ? ui.emailCopied[locale] : ui.copyEmail[locale]
-                        }
-                        className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
-                          copied
-                            ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-700 dark:border-emerald-400/45 dark:bg-emerald-500/15 dark:text-emerald-300'
-                            : 'border-slate-900/12 bg-[var(--bg-surface-inset)] text-slate-800 hover:border-violet-500/45 hover:text-violet-700 dark:border-white/15 dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300'
-                        }`}
-                      >
-                        {copied ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>{ui.emailCopied[locale]}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>{ui.copyEmail[locale]}</span>
-                          </>
-                        )}
-                      </button>
-                    </MagneticButton>
-                    <span
-                      role="status"
-                      aria-live="polite"
-                      className="sr-only"
-                    >
-                      {copied ? ui.emailCopied[locale] : ''}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                    <MapPin
-                      className="h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-400"
-                      aria-hidden="true"
-                    />
-                    <span>{location[locale]}</span>
-                  </div>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <a
-                    href={contact.githubUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-[var(--bg-surface-inset)]/85 px-4 py-3.5 transition-all duration-200 hover:border-violet-500/45 hover:bg-violet-600/[0.06] dark:border-white/10 dark:hover:border-violet-400/45 dark:hover:bg-violet-500/10"
+                    href={`mailto:${contact.email}`}
+                    className="min-w-0 break-all font-mono text-lg font-bold tracking-tight text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] sm:text-2xl"
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-900 transition-colors group-hover:border-violet-500/30 group-hover:text-violet-700 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-100 dark:group-hover:border-violet-400/35 dark:group-hover:text-violet-300">
-                        <GitHubIcon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          GitHub
-                        </p>
-                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
-                          {contact.githubLabel}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-700 dark:group-hover:text-violet-300"
-                      aria-hidden="true"
-                    />
+                    {contact.email}
                   </a>
 
-                  <a
-                    href={contact.facebookUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-[var(--bg-surface-inset)]/85 px-4 py-3.5 transition-all duration-200 hover:border-cyan-600/45 hover:bg-cyan-600/[0.06] dark:border-white/10 dark:hover:border-cyan-400/45 dark:hover:bg-cyan-500/10"
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-md border px-4 py-2 text-xs font-semibold transition-colors active:translate-y-px ${
+                      copyStatus === 'copied'
+                        ? 'border-[var(--status-open)] bg-[var(--bg-surface-muted)] text-[var(--status-open)]'
+                        : copyStatus === 'error'
+                          ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-deep)]'
+                          : 'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--accent)]'
+                    }`}
                   >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-900 transition-colors group-hover:border-cyan-600/30 group-hover:text-cyan-800 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-100 dark:group-hover:border-cyan-400/35 dark:group-hover:text-cyan-300">
-                        <FacebookIcon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          Facebook
-                        </p>
-                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
-                          {contact.facebookLabel}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-800 dark:group-hover:text-cyan-300"
-                      aria-hidden="true"
-                    />
-                  </a>
+                    {copyStatus === 'copied' ? (
+                      <>
+                        <CheckIcon className="h-4 w-4 shrink-0" />
+                        <span>{ui.emailCopied[locale]}</span>
+                      </>
+                    ) : (
+                      <>
+                        <CopyIcon className="h-4 w-4 shrink-0" />
+                        <span>{ui.copyEmail[locale]}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
+
+                {copyStatus === 'error' ? (
+                  <p
+                    role="alert"
+                    className="mt-2 text-xs font-medium text-[var(--accent-deep)]"
+                  >
+                    {ui.copyError[locale]}
+                  </p>
+                ) : null}
+
+                <span role="status" aria-live="polite" className="sr-only">
+                  {liveAnnouncement}
+                </span>
+
+                <p className="mt-4 text-sm text-[var(--ink-muted)]">
+                  {location[locale]}
+                </p>
               </div>
-            </SpotlightCard>
-          </Reveal>
+
+              <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] lg:col-span-5">
+                <a
+                  href={contact.githubUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex min-h-[56px] items-center justify-between gap-4 py-3 transition-colors hover:text-[var(--accent)]"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[var(--ink-muted)]">
+                      GitHub
+                    </p>
+                    <p className="truncate font-mono text-sm font-semibold text-[var(--ink-primary)]">
+                      {contact.githubLabel}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 font-mono text-sm text-[var(--ink-muted)]"
+                  >
+                    ↗
+                  </span>
+                </a>
+
+                <a
+                  href={contact.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex min-h-[56px] items-center justify-between gap-4 py-3 transition-colors hover:text-[var(--accent)]"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[var(--ink-muted)]">
+                      Facebook
+                    </p>
+                    <p className="truncate font-mono text-sm font-semibold text-[var(--ink-primary)]">
+                      {contact.facebookLabel}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 font-mono text-sm text-[var(--ink-muted)]"
+                  >
+                    ↗
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-inset)]/60 pt-10 pb-24 sm:pb-20 dark:bg-[#05070E]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 font-mono text-xs font-extrabold tracking-wider text-white shadow-sm shadow-violet-600/20">
-              {monogram}
+      {/* Editorial Colophon Footer */}
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] pt-8 pb-24 sm:pb-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="text-sm">
+            <span className="font-bold text-[var(--ink-primary)]">{name}</span>
+            <span aria-hidden="true" className="mx-2 text-[var(--ink-muted)]">
+              ·
             </span>
-            <div className="text-sm">
-              <span className="font-bold text-slate-900 dark:text-slate-100">
-                {name}
-              </span>
-              <span className="mx-2 text-slate-400 dark:text-slate-600">—</span>
-              <span className="font-mono text-xs font-semibold text-violet-700 dark:text-cyan-300">
-                {role[locale]}
-              </span>
-            </div>
+            <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+              {role[locale]}
+            </span>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              © 2026 {name}. {ui.footerNote[locale]}
+            </p>
           </div>
 
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <div className="flex flex-col gap-0.5 text-xs text-slate-500 sm:items-end dark:text-slate-400">
-              <p className="font-mono">© 2026 {name}</p>
-              <p>{ui.footerNote[locale]}</p>
-            </div>
-
-            <a
-              href="#about"
-              className="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-900/10 bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-violet-500/45 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/10 dark:text-slate-200 dark:hover:border-cyan-400/45 dark:hover:text-cyan-300"
-            >
-              <ArrowUp
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-              <span>{ui.backToTop?.[locale] ?? 'Back to top'}</span>
-            </a>
-          </div>
+          <a
+            href="#about"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span>{ui.backToTop[locale]}</span>
+            <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </>

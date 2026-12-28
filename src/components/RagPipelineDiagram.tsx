@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, type ComponentType } from 'react';
-import { Cpu, Database, FileText, Sparkles } from 'lucide-react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { profileData } from '@/data/profile';
 
@@ -12,8 +11,6 @@ interface PipelineStage {
   title: { vi: string; en: string };
   description: { vi: string; en: string };
   tech: string[];
-  icon: ComponentType<{ className?: string }>;
-  accent: 'violet' | 'cyan' | 'emerald';
 }
 
 const PIPELINE_STAGES: PipelineStage[] = [
@@ -27,8 +24,6 @@ const PIPELINE_STAGES: PipelineStage[] = [
       en: 'Parses internal PDF/Markdown docs into clean, retrieval-ready context chunks.',
     },
     tech: ['Python', 'LangChain', 'PDF / Markdown'],
-    icon: FileText,
-    accent: 'violet',
   },
   {
     id: 'embed',
@@ -40,8 +35,6 @@ const PIPELINE_STAGES: PipelineStage[] = [
       en: 'Encodes semantic meaning into vectors scored with distance similarity metrics.',
     },
     tech: ['Vector Embeddings', 'Distance Metrics'],
-    icon: Sparkles,
-    accent: 'cyan',
   },
   {
     id: 'store',
@@ -53,8 +46,6 @@ const PIPELINE_STAGES: PipelineStage[] = [
       en: 'Low-latency semantic lookup paired with verifiable source citations.',
     },
     tech: ['ChromaDB', 'MongoDB Atlas'],
-    icon: Database,
-    accent: 'emerald',
   },
   {
     id: 'generate',
@@ -66,163 +57,117 @@ const PIPELINE_STAGES: PipelineStage[] = [
       en: 'Grounded prompting on local Qwen/Llama models to curb hallucinations.',
     },
     tech: ['Ollama', 'Qwen / Llama'],
-    icon: Cpu,
-    accent: 'violet',
   },
 ];
-
-const ACCENT_STYLES: Record<
-  PipelineStage['accent'],
-  {
-    activeBtn: string;
-    activeIcon: string;
-    activeStep: string;
-    badge: string;
-  }
-> = {
-  violet: {
-    activeBtn:
-      'border-violet-500/50 bg-violet-600/10 text-violet-900 shadow-xs dark:border-violet-400/50 dark:bg-violet-500/15 dark:text-violet-100',
-    activeIcon: 'text-violet-700 dark:text-violet-300',
-    activeStep: 'text-violet-600 dark:text-violet-300',
-    badge:
-      'border-violet-600/20 bg-violet-600/[0.07] text-violet-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200',
-  },
-  cyan: {
-    activeBtn:
-      'border-cyan-600/50 bg-cyan-600/10 text-cyan-950 shadow-xs dark:border-cyan-400/50 dark:bg-cyan-500/15 dark:text-cyan-100',
-    activeIcon: 'text-cyan-700 dark:text-cyan-300',
-    activeStep: 'text-cyan-700 dark:text-cyan-300',
-    badge:
-      'border-cyan-700/20 bg-cyan-600/[0.07] text-cyan-800 dark:border-cyan-400/25 dark:bg-cyan-500/15 dark:text-cyan-200',
-  },
-  emerald: {
-    activeBtn:
-      'border-emerald-600/50 bg-emerald-600/10 text-emerald-950 shadow-xs dark:border-emerald-400/50 dark:bg-emerald-500/15 dark:text-emerald-100',
-    activeIcon: 'text-emerald-700 dark:text-emerald-300',
-    activeStep: 'text-emerald-700 dark:text-emerald-300',
-    badge:
-      'border-emerald-700/20 bg-emerald-600/[0.07] text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-200',
-  },
-};
 
 export function RagPipelineDiagram() {
   const { locale } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
   const current = PIPELINE_STAGES[activeIndex] ?? PIPELINE_STAGES[0];
-  const style = ACCENT_STYLES[current.accent];
-  const label =
-    profileData.ui.pipelineLabel?.[locale] ?? 'Local RAG Architecture';
-  const hint =
-    profileData.ui.pipelineHint?.[locale] ?? 'Select a stage to inspect stack';
+  const label = profileData.ui.pipelineLabel[locale];
+  const hint = profileData.ui.pipelineHint[locale];
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const count = PIPELINE_STAGES.length;
+    let nextIdx: number | null = null;
+
+    if (event.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIdx = 0;
+    } else if (event.key === 'End') {
+      nextIdx = count - 1;
+    }
+
+    if (nextIdx !== null) {
+      event.preventDefault();
+      setActiveIndex(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
-    <div className="mt-5 rounded-xl border border-slate-900/[0.08] bg-[var(--bg-surface-inset)]/80 p-3.5 dark:border-white/10">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-cyan-600 dark:bg-cyan-400"
-          />
+    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] p-4 sm:p-5">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
           {label}
         </span>
-        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-          {hint}
-        </span>
+        <span className="text-xs text-[var(--ink-muted)]">{hint}</span>
       </div>
 
-      {/* Stage buttons with animated flow connector on sm+ */}
-      <div className="relative">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 320 4"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute top-1/2 left-4 right-4 hidden h-1 w-[calc(100%-2rem)] -translate-y-1/2 sm:block"
-        >
-          <line
-            x1="0"
-            y1="2"
-            x2="320"
-            y2="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="pipeline-flow text-violet-500/45 dark:text-cyan-400/40"
-          />
-        </svg>
-
-        <div
-          role="group"
-          aria-label={label}
-          className="relative z-10 grid grid-cols-2 gap-2 sm:grid-cols-4"
-        >
-          {PIPELINE_STAGES.map((stage, idx) => {
-            const Icon = stage.icon;
-            const isActive = idx === activeIndex;
-            const stageStyle = ACCENT_STYLES[stage.accent];
-
-            return (
-              <button
-                key={stage.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveIndex(idx)}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
-                className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2.5 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
-                  isActive
-                    ? stageStyle.activeBtn
-                    : 'border-slate-900/[0.08] bg-white/85 text-slate-600 hover:border-violet-500/35 hover:text-slate-900 dark:border-white/10 dark:bg-[#0B1020]/90 dark:text-slate-400 dark:hover:border-violet-400/35 dark:hover:text-slate-100'
+      <div
+        role="tablist"
+        aria-label={label}
+        className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+      >
+        {PIPELINE_STAGES.map((stage, idx) => {
+          const isSelected = idx === activeIndex;
+          return (
+            <button
+              key={stage.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`rag-tab-${stage.id}`}
+              aria-selected={isSelected}
+              aria-controls={`rag-panel-${stage.id}`}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => setActiveIndex(idx)}
+              onKeyDown={(e) => handleKeyDown(e, idx)}
+              className={`flex min-h-[48px] flex-col items-start justify-center rounded-md border px-3 py-2 text-left transition-colors ${
+                isSelected
+                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-deep)] font-semibold'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <span
+                className={`font-mono text-[10px] font-semibold tabular-nums ${
+                  isSelected ? 'text-[var(--accent-deep)]' : 'text-[var(--ink-muted)]'
                 }`}
               >
-                <span
-                  className={`font-mono text-[9px] font-semibold tracking-wider ${
-                    isActive
-                      ? stageStyle.activeStep
-                      : 'text-slate-400 dark:text-slate-500'
-                  }`}
-                >
-                  {stage.step}
-                </span>
-                <Icon
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    isActive ? `${stageStyle.activeIcon} scale-110` : ''
-                  }`}
-                  aria-hidden="true"
-                />
-                <span className="text-[11px] font-semibold leading-none whitespace-nowrap">
-                  {stage.shortLabel[locale]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                {stage.step}
+              </span>
+              <span className="mt-0.5 text-xs leading-tight whitespace-nowrap">
+                {stage.shortLabel[locale]}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Telemetry readout */}
       <div
-        aria-live="polite"
-        className="mt-3 rounded-lg border border-slate-900/[0.07] bg-white/90 p-3 dark:border-white/[0.08] dark:bg-[#0B1020]/90"
+        role="tabpanel"
+        id={`rag-panel-${current.id}`}
+        aria-labelledby={`rag-tab-${current.id}`}
+        tabIndex={0}
+        className="mt-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
       >
-        <div className="flex items-start justify-between gap-2">
-          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+        <div className="flex items-start justify-between gap-3">
+          <h4 className="text-sm font-bold text-[var(--ink-primary)]">
             {current.title[locale]}
-          </p>
-          <span
-            className={`shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${style.badge}`}
-          >
+          </h4>
+          <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
             {current.step}/04
           </span>
         </div>
-        <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+
+        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
           {current.description[locale]}
         </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {current.tech.map((item) => (
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          {current.tech.map((tech) => (
             <span
-              key={item}
-              className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${style.badge}`}
+              key={tech}
+              className="rounded-sm border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] px-2 py-0.5 font-mono text-xs text-[var(--ink-secondary)]"
             >
-              {item}
+              {tech}
             </span>
           ))}
         </div>

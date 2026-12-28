@@ -27,12 +27,12 @@ function applyThemeToDocument(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === 'light' || stored === 'dark') {
+      if (stored === 'dark' || stored === 'light') {
         setThemeState(stored);
         applyThemeToDocument(stored);
         return;
@@ -40,7 +40,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage access errors (e.g., restricted browser contexts)
     }
-    applyThemeToDocument('dark');
+    applyThemeToDocument('light');
   }, []);
 
   const setTheme = useCallback((next: Theme) => {

@@ -176,8 +176,8 @@ export const profileData: ProfileData = {
       id: 'rinrec',
       category: 'project',
       title: {
-        vi: 'Dự án RinRec — Hệ thống Nhận diện & Gợi ý Dịch vụ',
-        en: 'RinRec — Recognition & Service Recommendation System',
+        vi: 'Dự án RinRec: Hệ thống Nhận diện & Gợi ý Dịch vụ',
+        en: 'RinRec: Recognition & Service Recommendation System',
       },
       role: {
         vi: 'Lập trình viên AI',
@@ -229,7 +229,7 @@ export const profileData: ProfileData = {
       highlights: [
         {
           vi: 'Thiết kế pipeline RAG tự động đọc tài liệu nội bộ (PDF/Markdown), chia đoạn (chunking) và tạo Vector Embeddings.',
-          en: 'Engineered an automated RAG pipeline to ingest internal documents (PDF/Markdown), perform smart chunking, and generate vector embeddings.',
+          en: 'Engineered an automated RAG pipeline to ingest internal documents (PDF/Markdown), perform document chunking, and generate vector embeddings.',
         },
         {
           vi: 'Lưu trữ và truy vấn ngữ nghĩa tốc độ cao bằng ChromaDB kết hợp chạy mô hình Qwen/Llama cục bộ qua Ollama.',
@@ -438,12 +438,12 @@ export const profileData: ProfileData = {
       en: 'Happy to discuss AI engineering internships, applied RAG projects, or data collaborations.',
     },
     viewProjects: {
-      vi: 'Xem dự án',
-      en: 'View Projects',
+      vi: 'Xem 2 dự án AI',
+      en: 'Inspect AI Projects',
     },
     contactMe: {
-      vi: 'Liên hệ',
-      en: 'Contact',
+      vi: 'Gửi email trao đổi',
+      en: 'Send an Email',
     },
     copyEmail: {
       vi: 'Sao chép email',
@@ -452,6 +452,10 @@ export const profileData: ProfileData = {
     emailCopied: {
       vi: 'Đã sao chép',
       en: 'Copied',
+    },
+    copyError: {
+      vi: 'Không thể tự sao chép, vui lòng chọn trực tiếp địa chỉ email.',
+      en: 'Could not copy automatically. Please select the email directly.',
     },
     metricLabel: {
       vi: 'Chỉ số chính',
@@ -468,6 +472,58 @@ export const profileData: ProfileData = {
     footerNote: {
       vi: 'Xây dựng bằng Next.js, TypeScript & Tailwind CSS.',
       en: 'Built with Next.js, TypeScript & Tailwind CSS.',
+    },
+    skipToContent: {
+      vi: 'Chuyển tới nội dung chính',
+      en: 'Skip to main content',
+    },
+    menuLabel: {
+      vi: 'Menu',
+      en: 'Menu',
+    },
+    closeLabel: {
+      vi: 'Đóng',
+      en: 'Close',
+    },
+    lightMode: {
+      vi: 'Chuyển sang giao diện Sáng',
+      en: 'Switch to light theme',
+    },
+    darkMode: {
+      vi: 'Chuyển sang giao diện Tối',
+      en: 'Switch to dark theme',
+    },
+    researchModelsLabel: {
+      vi: 'Mô hình so sánh',
+      en: 'Benchmarked Models',
+    },
+    researchMethodLabel: {
+      vi: 'Giải thích mô hình',
+      en: 'Explainability',
+    },
+    researchRoleLabel: {
+      vi: 'Vai trò',
+      en: 'Role',
+    },
+    researchPeriodLabel: {
+      vi: 'Thời gian',
+      en: 'Timeline',
+    },
+    focusLabel: {
+      vi: 'Trọng tâm kỹ thuật',
+      en: 'Technical Focus',
+    },
+    gpaShortLabel: {
+      vi: 'GPA chuyên ngành CNTT & Dữ liệu',
+      en: 'IT & Data Major GPA',
+    },
+    periodShortLabel: {
+      vi: 'Niên khóa Đại học Nha Trang',
+      en: 'Nha Trang University',
+    },
+    researchMetricShortLabel: {
+      vi: 'Kết quả NCKH (tập kiểm thử)',
+      en: 'Research Benchmark (test split)',
     },
     openMenu: {
       vi: 'Mở menu điều hướng',
