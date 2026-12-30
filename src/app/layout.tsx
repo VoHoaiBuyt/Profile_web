@@ -76,7 +76,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
-          src="http://203.145.46.211:8000/widget/embed.js"
+          src="https://retrieval-thermal-cruise-reality.trycloudflare.com/widget/embed.js"
           data-widget-key="wgt_hdT7kXNzL1hI0bIHSlci8ywS7s2tJ8gZ"
           defer
         ></script>
